@@ -1,0 +1,1149 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AddaLive — Meet Bangladesh | 1-to-1 Chat & Group Adda Rooms</title>
+  <meta name="description" content="AddaLive is a fast, lightweight Bangladesh chat platform for anonymous 1-to-1 text, GIF & image chats and 6-person Group Adda Rooms. Created by Tahasin Alvi." />
+  <meta name="keywords" content="AddaLive, Bangladesh chat, random chat BD, anonymous chat Bangladesh, group adda room, Dhaka chat, Tahasin Alvi" />
+  <meta name="author" content="Tahasin Alvi" />
+  <meta name="robots" content="index, follow" />
+  <meta name="theme-color" content="#064e3b" />
+  <link rel="canonical" href="https://tahasinalvi.github.io/AddaLive/" />
+
+  <!-- Open Graph / Facebook / WhatsApp -->
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="AddaLive" />
+  <meta property="og:title" content="AddaLive — Meet Bangladesh | 1-to-1 Chat & Group Adda Rooms" />
+  <meta property="og:description" content="Instant text, GIF & image chat across Bangladesh. Join a 1-to-1 random match or hop into a 6-person Group Adda Room." />
+  <meta property="og:url" content="https://tahasinalvi.github.io/AddaLive/" />
+  <meta property="og:locale" content="en_US" />
+
+  <!-- Twitter / X -->
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="AddaLive — Meet Bangladesh" />
+  <meta name="twitter:description" content="Instant text, GIF & image chat across Bangladesh. 1-to-1 random matches & 6-person Group Adda Rooms." />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'Hind Siliguri', 'sans-serif'],
+            bangla: ['Hind Siliguri', 'Inter', 'sans-serif'],
+          },
+          colors: {
+            emeraldDeep: '#064e3b',
+            emeraldRich: '#047857',
+            emeraldGlow: '#10b981',
+            coralSoft: '#fb7185',
+            coralWarm: '#f43f5e',
+            creamWarm: '#faf7f2',
+            slateDark: '#0f172a',
+          },
+          animation: {
+            'float': 'float 6s ease-in-out infinite',
+            'radar': 'radar 2s cubic-bezier(0, 0, 0.2, 1) infinite',
+          },
+          keyframes: {
+            float: {
+              '0%, 100%': { transform: 'translateY(0px)' },
+              '50%': { transform: 'translateY(-10px)' },
+            },
+            radar: {
+              '0%': { transform: 'scale(0.8)', opacity: '0.9' },
+              '100%': { transform: 'scale(2.4)', opacity: '0' },
+            }
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    body {
+      font-family: 'Inter', 'Hind Siliguri', sans-serif;
+      background-color: #faf7f2;
+      color: #0f172a;
+      overflow-x: hidden;
+    }
+    .page-section {
+      transition: opacity 0.4s ease, transform 0.4s ease;
+    }
+    .page-hidden {
+      opacity: 0;
+      pointer-events: none;
+      transform: translateY(14px);
+      display: none !important;
+    }
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-thumb { background: rgba(6, 78, 59, 0.25); border-radius: 9999px; }
+    .glass-dark {
+      background: rgba(15, 23, 42, 0.72);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+    }
+    .glass-light {
+      background: rgba(255, 255, 255, 0.88);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+    }
+    @keyframes loadProgress {
+      0% { width: 0%; }
+      50% { width: 65%; }
+      100% { width: 100%; }
+    }
+    .animate-load-bar { animation: loadProgress 1.5s ease-out forwards; }
+    @keyframes msgIn {
+      from { opacity: 0; transform: translateY(8px) scale(0.97); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    .msg-animate { animation: msgIn 0.22s ease-out forwards; }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col antialiased selection:bg-emerald-200 selection:text-emerald-950">
+
+  <!-- SPLASH SCREEN -->
+  <div id="splashScreen" class="fixed inset-0 z-50 flex flex-col items-center justify-center bg-gradient-to-br from-emeraldDeep via-[#065f46] to-slateDark text-white transition-opacity duration-700">
+    <div class="relative flex flex-col items-center text-center px-6">
+      <div class="relative mb-6">
+        <div class="absolute inset-0 rounded-3xl bg-coralSoft/30 animate-ping"></div>
+        <div class="relative w-20 h-20 rounded-3xl bg-gradient-to-tr from-emeraldGlow to-teal-300 flex items-center justify-center shadow-2xl shadow-emerald-900/50">
+          <i class="fa-solid fa-comments text-3xl text-emeraldDeep"></i>
+        </div>
+      </div>
+      <h1 class="text-4xl font-extrabold tracking-tight mb-1">Adda<span class="text-coralSoft">Live</span></h1>
+      <p class="text-emerald-100/80 text-sm font-medium tracking-wide mb-8">Text, GIF & Image Adda Across Bangladesh</p>
+      <div class="w-56 h-1.5 bg-white/15 rounded-full overflow-hidden mb-5">
+        <div class="h-full bg-gradient-to-r from-emeraldGlow to-coralSoft rounded-full animate-load-bar"></div>
+      </div>
+      <p class="text-xs text-emerald-200/70">Created by <span class="font-semibold text-white">Tahasin Alvi</span></p>
+    </div>
+  </div>
+
+  <!-- TOP NAV -->
+  <header class="sticky top-0 z-30 glass-light border-b border-emerald-900/10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+      <button onclick="navigateTo('page1')" class="flex items-center gap-2.5 group focus:outline-none">
+        <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-emeraldDeep to-emeraldGlow flex items-center justify-center text-white shadow-md">
+          <i class="fa-solid fa-comments text-sm"></i>
+        </div>
+        <div class="text-left leading-tight">
+          <span class="text-lg font-extrabold tracking-tight text-slateDark">Adda<span class="text-coralWarm">Live</span></span>
+          <span class="block text-[10px] font-semibold uppercase tracking-wider text-emeraldRich -mt-0.5">Bangladesh</span>
+        </div>
+      </button>
+
+      <div class="flex items-center gap-2 sm:gap-3">
+        <div class="hidden sm:flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-emerald-50 border border-emerald-200/80 text-emeraldDeep text-xs font-semibold">
+          <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+          <span id="navOnlineCount">1,428</span> Online
+        </div>
+        <span class="hidden md:inline-block text-xs text-slate-500 pl-2 border-l border-slate-200">
+          by <strong class="text-slateDark">Tahasin Alvi</strong>
+        </span>
+      </div>
+    </div>
+  </header>
+
+  <main class="flex-1 flex flex-col">
+    <!-- PAGE 1: LANDING -->
+    <section id="page1" class="page-section flex-1 flex flex-col justify-between">
+      <div class="relative overflow-hidden py-12 sm:py-18 lg:py-22 px-4 sm:px-6 lg:px-8">
+        <div class="pointer-events-none absolute -top-24 -right-24 w-96 h-96 rounded-full bg-emerald-300/25 blur-3xl"></div>
+        <div class="pointer-events-none absolute top-40 -left-24 w-80 h-80 rounded-full bg-coralSoft/20 blur-3xl"></div>
+
+        <div class="max-w-7xl mx-auto grid lg:grid-cols-12 gap-10 lg:gap-12 items-center relative z-10">
+          <div class="lg:col-span-7 text-center lg:text-left">
+            <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white border border-emerald-200 shadow-sm text-xs font-semibold text-emeraldDeep mb-6">
+              <span class="inline-block w-2 h-2 rounded-full bg-coralWarm animate-pulse"></span>
+              1-to-1 Chat & 6-Person Group Adda Rooms
+            </div>
+            <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-slateDark leading-[1.12] mb-5">
+              Instant Text, GIF & Image Adda Across
+              <span class="text-transparent bg-clip-text bg-gradient-to-r from-emeraldDeep via-emeraldRich to-coralWarm">Bangladesh</span>
+            </h1>
+            <p class="text-base sm:text-lg text-slate-600 max-w-2xl mx-auto lg:mx-0 mb-8 leading-relaxed">
+              Welcome to <strong class="text-emeraldDeep">AddaLive</strong> — a fast, lightweight space to chat, share photos & GIFs in <strong>1-to-1 random matches</strong> or hang out together in <strong>6-person Group Adda Rooms</strong>.
+            </p>
+            <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-3 mb-6">
+              <button onclick="openMode('solo')" class="w-full sm:w-auto px-7 py-4 rounded-2xl bg-gradient-to-r from-emeraldDeep to-emeraldRich hover:from-emerald-800 hover:to-emerald-600 text-white font-bold text-sm sm:text-base shadow-xl flex items-center justify-center gap-2.5 transition">
+                <i class="fa-solid fa-bolt text-coralSoft"></i>
+                1-to-1 Random Chat
+                <i class="fa-solid fa-arrow-right text-sm"></i>
+              </button>
+              <button onclick="openMode('group')" class="w-full sm:w-auto px-7 py-4 rounded-2xl bg-white hover:bg-emerald-50 border-2 border-emeraldDeep/20 text-emeraldDeep font-bold text-sm sm:text-base shadow-md flex items-center justify-center gap-2.5 transition">
+                <i class="fa-solid fa-users text-coralWarm"></i>
+                Join 6-Person Adda Room
+              </button>
+            </div>
+
+            <!-- Bangla Safety Warning on Home -->
+            <div class="max-w-xl mx-auto lg:mx-0 mb-7 px-4 py-3 rounded-2xl bg-rose-50 border border-rose-200/90 text-rose-800 text-xs sm:text-sm font-bangla flex items-start gap-2.5 text-left">
+              <i class="fa-solid fa-triangle-exclamation text-rose-500 mt-0.5 shrink-0"></i>
+              <p class="leading-relaxed">
+                <strong>সতর্কবার্তা:</strong> কোনো ধরনের অশ্লীল, যৌন বা অ্যাডাল্ট (18+) ছবি ও মেসেজ পাঠানো সম্পূর্ণ নিষেধ। নিয়ম ভাঙলে আপনাকে সাথে সাথে ব্যান (Ban) করা হবে।
+              </p>
+            </div>
+
+            <div class="inline-flex items-center gap-3 px-4 py-2.5 rounded-2xl bg-white/80 border border-emerald-900/10 shadow-sm">
+              <div class="w-9 h-9 rounded-full bg-gradient-to-tr from-emeraldDeep to-coralSoft flex items-center justify-center text-white font-bold text-sm">TA</div>
+              <div class="text-left">
+                <p class="text-[11px] uppercase tracking-wider font-semibold text-slate-400">Creator & Developer</p>
+                <p class="text-sm font-bold text-slateDark">Created by Tahasin Alvi</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="lg:col-span-5 flex justify-center">
+            <div class="relative w-full max-w-md animate-float">
+              <div class="rounded-3xl bg-slateDark p-5 shadow-2xl border border-white/10">
+                <div class="flex items-center justify-between mb-4 pb-3 border-b border-white/10">
+                  <div class="flex items-center gap-2.5">
+                    <div class="w-9 h-9 rounded-xl bg-emeraldRich/30 text-emeraldGlow flex items-center justify-center font-bold text-sm">
+                      <i class="fa-solid fa-users"></i>
+                    </div>
+                    <div>
+                      <p class="text-white font-bold text-sm">Adda Room #1</p>
+                      <p class="text-emerald-300 text-[11px]">5 / 6 people joined • 1 spot open</p>
+                    </div>
+                  </div>
+                  <span class="px-2.5 py-1 rounded-full bg-emerald-500/20 text-emerald-300 text-[10px] font-bold">LIVE</span>
+                </div>
+                <div class="space-y-2.5 text-xs">
+                  <div class="bg-slate-800 text-slate-100 rounded-2xl rounded-tl-sm px-3.5 py-2 max-w-[85%]">
+                    <span class="block text-[10px] text-amber-300 font-bold mb-0.5">Rafiq</span>
+                    Assalamu Alaikum sobai! Cha khaiya ashen ☕
+                  </div>
+                  <div class="bg-slate-800 text-slate-100 rounded-2xl rounded-tl-sm px-3.5 py-2 max-w-[85%]">
+                    <span class="block text-[10px] text-coralSoft font-bold mb-0.5">Sadia</span>
+                    Walaikum Assalam! Ajke kothay adda cholche? 😊
+                  </div>
+                  <div class="bg-emeraldRich text-white rounded-2xl rounded-tr-sm px-3.5 py-2 max-w-[85%] ml-auto">
+                    AddaLive e! Ekta room full hole new room auto open hoy.
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <footer class="bg-slateDark text-slate-400 py-6 px-4 text-center text-xs space-y-2">
+        <p>© 2026 <strong class="text-white">AddaLive</strong> — Designed & Created by <strong class="text-coralSoft">Tahasin Alvi</strong> • Bangladesh</p>
+        <div class="flex items-center justify-center gap-4 pt-1">
+          <a href="https://instagram.com/tahasin.alvi" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 text-slate-300 hover:text-coralSoft transition">
+            <i class="fa-brands fa-instagram text-sm"></i> Instagram
+          </a>
+          <a href="mailto:omiasif8@gmail.com" class="inline-flex items-center gap-1.5 text-slate-300 hover:text-emeraldGlow transition">
+            <i class="fa-solid fa-envelope text-sm"></i> Contact
+          </a>
+        </div>
+      </footer>
+    </section>
+
+    <!-- PAGE 2: ONBOARDING & MODE SELECT -->
+    <section id="page2" class="page-section page-hidden flex-1 flex items-center justify-center py-10 px-4 sm:px-6 relative overflow-hidden">
+      <div class="w-full max-w-md relative z-10">
+        <button onclick="navigateTo('page1')" class="mb-4 inline-flex items-center gap-2 text-sm font-medium text-slate-600 hover:text-emeraldDeep transition">
+          <i class="fa-solid fa-arrow-left"></i> Back to Home
+        </button>
+
+        <div class="bg-white rounded-3xl shadow-xl border border-emerald-900/10 p-6 sm:p-8">
+          <div class="text-center mb-5">
+            <div class="w-14 h-14 mx-auto rounded-2xl bg-gradient-to-br from-emeraldDeep to-emeraldGlow text-white flex items-center justify-center text-2xl shadow-lg mb-3">
+              <i class="fa-solid fa-id-card"></i>
+            </div>
+            <h2 class="text-2xl font-extrabold text-slateDark">Join AddaLive</h2>
+            <p class="text-sm text-slate-500 mt-1">Choose 1-to-1 random chat or a 6-person group room.</p>
+          </div>
+
+          <!-- Bangla warning -->
+          <div class="mb-5 p-3 rounded-xl bg-rose-50 border border-rose-200 text-rose-700 text-xs font-bangla flex items-start gap-2">
+            <i class="fa-solid fa-triangle-exclamation mt-0.5 shrink-0"></i>
+            <span>কোনো অশ্লীল/যৌন বা অ্যাডাল্ট ছবি ও লেখা পাঠাবেন না — নিয়ম ভাঙলে ব্যান (Ban) করা হবে।</span>
+          </div>
+
+          <div id="formError" class="hidden mb-4 p-3 rounded-xl bg-rose-50 border border-rose-200 text-rose-700 text-xs font-medium flex items-center gap-2">
+            <i class="fa-solid fa-circle-exclamation"></i>
+            <span id="formErrorText">Please complete all fields.</span>
+          </div>
+
+          <form id="onboardingForm" novalidate class="space-y-4">
+            <!-- Mode Toggle -->
+            <div>
+              <label class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-2">Choose Mode <span class="text-coralWarm">*</span></label>
+              <div class="grid grid-cols-2 gap-2.5">
+                <button type="button" data-mode="solo" class="mode-btn py-3 px-2 rounded-2xl border-2 border-emeraldDeep bg-emerald-50 text-emeraldDeep ring-2 ring-emerald-200 font-bold text-xs flex flex-col items-center gap-1 transition">
+                  <i class="fa-solid fa-user-group text-sm"></i>
+                  <span>1-to-1 Chat</span>
+                </button>
+                <button type="button" data-mode="group" class="mode-btn py-3 px-2 rounded-2xl border-2 border-slate-200 bg-creamWarm text-slate-600 font-bold text-xs flex flex-col items-center gap-1 transition">
+                  <i class="fa-solid fa-users text-sm"></i>
+                  <span>Group Room (6 Max)</span>
+                </button>
+              </div>
+            </div>
+
+            <div>
+              <label for="userName" class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1.5">Your Name <span class="text-coralWarm">*</span></label>
+              <input type="text" id="userName" placeholder="e.g., Tanvir Ahmed" maxlength="30" required class="w-full px-4 py-3 rounded-2xl bg-creamWarm border border-slate-200 focus:border-emeraldRich outline-none text-sm font-medium text-slateDark" />
+            </div>
+            <div>
+              <label for="userAge" class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1.5">Your Age <span class="text-coralWarm">*</span></label>
+              <input type="number" id="userAge" placeholder="13 – 99" min="13" max="99" required class="w-full px-4 py-3 rounded-2xl bg-creamWarm border border-slate-200 focus:border-emeraldRich outline-none text-sm font-medium text-slateDark" />
+            </div>
+            <div>
+              <label class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-2">Select Gender <span class="text-coralWarm">*</span></label>
+              <div class="grid grid-cols-3 gap-2.5">
+                <button type="button" data-gender="Male" class="gender-btn py-3 rounded-2xl border-2 border-slate-200 bg-creamWarm text-slate-600 font-semibold text-xs">Male</button>
+                <button type="button" data-gender="Female" class="gender-btn py-3 rounded-2xl border-2 border-slate-200 bg-creamWarm text-slate-600 font-semibold text-xs">Female</button>
+                <button type="button" data-gender="Other" class="gender-btn py-3 rounded-2xl border-2 border-slate-200 bg-creamWarm text-slate-600 font-semibold text-xs">Other</button>
+              </div>
+            </div>
+            <button id="findMatchSubmitBtn" type="submit" class="w-full py-4 rounded-2xl bg-gradient-to-r from-emeraldDeep to-emeraldRich text-white font-bold text-sm shadow-lg flex items-center justify-center gap-2.5">
+              <i class="fa-solid fa-magnifying-glass"></i>
+              <span id="submitBtnText">Find a Match</span>
+            </button>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- PAGE 3: CHAT & GROUP ROOM -->
+    <section id="page3" class="page-section page-hidden flex-1 flex flex-col bg-slateDark text-white">
+      <div class="bg-slate-900/90 border-b border-white/10 px-4 py-2.5 flex flex-wrap items-center justify-between gap-2">
+        <div class="flex items-center gap-3">
+          <div class="w-8 h-8 rounded-xl bg-emeraldRich/20 border border-emeraldGlow/30 flex items-center justify-center text-emeraldGlow text-xs font-bold" id="myAvatarMini">U</div>
+          <div class="leading-tight">
+            <p class="text-xs font-bold text-white" id="myProfileLabel">Guest</p>
+            <p class="text-[11px] text-emerald-300 flex items-center gap-1.5">
+              <span class="w-1.5 h-1.5 rounded-full bg-emeraldGlow animate-pulse"></span>
+              <span id="matchStatusLabel">Ready to connect</span>
+            </p>
+          </div>
+        </div>
+        <div class="flex items-center gap-2">
+          <button id="nextBtn" onclick="handleNextAction()" class="px-4 py-2 rounded-xl bg-gradient-to-r from-emeraldRich to-emeraldGlow text-slateDark font-bold text-xs flex items-center gap-1.5">
+            <i class="fa-solid fa-forward-step"></i> <span id="nextBtnLabel">Next</span>
+          </button>
+          <button onclick="endChatSession()" class="px-4 py-2 rounded-xl bg-rose-500/15 hover:bg-rose-500 text-rose-300 hover:text-white border border-rose-500/30 font-bold text-xs flex items-center gap-1.5">
+            <i class="fa-solid fa-right-from-bracket"></i> Leave
+          </button>
+        </div>
+      </div>
+
+      <!-- MATCHMAKING OVERLAY -->
+      <div id="matchmakingOverlay" class="flex-1 flex flex-col items-center justify-center px-6 py-16 text-center">
+        <div class="relative w-36 h-36 flex items-center justify-center mb-7">
+          <div class="absolute inset-0 rounded-full border-2 border-emeraldGlow/40 animate-radar"></div>
+          <div class="relative w-22 h-22 w-24 h-24 rounded-full bg-gradient-to-br from-emeraldDeep to-emeraldRich border-2 border-emeraldGlow/50 flex items-center justify-center">
+            <i class="fa-solid fa-satellite-dish text-3xl text-white animate-pulse"></i>
+          </div>
+        </div>
+        <h3 id="radarTitle" class="text-2xl sm:text-3xl font-extrabold text-white mb-2">Searching for someone from Bangladesh...</h3>
+        <p id="radarSubtitle" class="text-sm text-slate-400 max-w-md mb-6">
+          Matching you with an active user right now.
+        </p>
+        <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/5 border border-white/10 text-xs font-mono text-emerald-300">
+          <i class="fa-solid fa-stopwatch"></i>
+          Waiting: <span id="searchCountdown">0s</span>
+        </div>
+      </div>
+
+      <!-- ACTIVE SESSION -->
+      <div id="activeSessionLayout" class="hidden flex-1 flex flex-col overflow-hidden">
+        <div id="chatPanel" class="w-full max-w-4xl mx-auto flex flex-col bg-slate-900 flex-1 min-h-[460px]">
+          <!-- Room / Peer Header -->
+          <div class="px-4 py-3 border-b border-white/10 flex flex-wrap items-center justify-between gap-2 bg-slate-900/95">
+            <div class="flex items-center gap-3">
+              <div id="chatPeerAvatar" class="w-10 h-10 rounded-full bg-gradient-to-tr from-coralSoft to-amber-300 text-slateDark font-bold flex items-center justify-center text-sm">P</div>
+              <div>
+                <div class="flex items-center gap-2">
+                  <h4 id="chatPeerName" class="text-sm font-bold text-white">Peer</h4>
+                  <span id="chatPeerAge" class="text-xs text-slate-400"></span>
+                  <span id="chatPeerGender" class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-500/20 text-emerald-300"></span>
+                </div>
+                <p class="text-[11px] text-slate-400"><span id="chatPeerLocation">Bangladesh</span></p>
+              </div>
+            </div>
+            <!-- Group members pill list (only shown in group mode) -->
+            <div id="groupMembersBar" class="hidden flex flex-wrap items-center gap-1.5"></div>
+          </div>
+
+          <!-- Inline Bangla Warning Strip inside Chat -->
+          <div class="px-4 py-1.5 bg-rose-500/10 border-b border-rose-500/20 text-[11px] text-rose-200 font-bangla text-center">
+            <i class="fa-solid fa-shield-halved text-rose-300 mr-1"></i>
+            সতর্কবার্তা: অশ্লীল/যৌন ছবি বা মেসেজ পাঠানো নিষেধ — অন্যথায় ব্যান করা হবে।
+          </div>
+
+          <div id="chatMessages" class="flex-1 overflow-y-auto p-4 space-y-3 bg-gradient-to-b from-slate-900 to-slate-950"></div>
+
+          <div class="p-3 bg-slate-900 border-t border-white/10">
+            <div class="flex items-center gap-2">
+              <input type="file" id="imageUploadInput" accept="image/*" class="hidden" onchange="handleImageUpload(event)" />
+              <button type="button" onclick="document.getElementById('imageUploadInput').click()" title="Send Image" class="w-10 h-10 shrink-0 rounded-xl bg-white/10 hover:bg-emeraldRich text-emerald-200 flex items-center justify-center transition"><i class="fa-solid fa-image"></i></button>
+              <button type="button" onclick="toggleGifModal()" title="Send GIF" class="w-10 h-10 shrink-0 rounded-xl bg-white/10 hover:bg-coralWarm text-coralSoft font-extrabold text-[11px] flex items-center justify-center transition">GIF</button>
+              <input type="text" id="chatInput" placeholder="Type a message..." onkeydown="if(event.key==='Enter') sendTextMessage()" class="flex-1 min-w-0 px-4 py-2.5 rounded-xl bg-slate-800 border border-white/10 focus:border-emeraldGlow outline-none text-sm text-white placeholder-slate-400" />
+              <button type="button" onclick="sendTextMessage()" title="Send" class="w-10 h-10 shrink-0 rounded-xl bg-emeraldGlow hover:bg-emerald-400 text-slateDark flex items-center justify-center font-bold transition"><i class="fa-solid fa-paper-plane"></i></button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- PEER DISCONNECTED MODAL (1-to-1 only) -->
+  <div id="peerDisconnectedModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/80 backdrop-blur-sm p-4">
+    <div class="w-full max-w-sm rounded-3xl bg-slate-900 border border-rose-500/30 shadow-2xl p-6 text-center text-white">
+      <div class="w-16 h-16 mx-auto rounded-full bg-rose-500/20 border border-rose-500/40 flex items-center justify-center text-2xl text-rose-300 mb-4">
+        <i class="fa-solid fa-user-slash"></i>
+      </div>
+      <h3 class="text-lg font-extrabold mb-1">Other person disconnected</h3>
+      <p class="text-xs text-slate-400 mb-6">Your partner left the chat.</p>
+      <div class="flex items-center justify-center gap-3">
+        <button type="button" onclick="closeDisconnectedAndHome()" class="px-4 py-2.5 rounded-xl bg-white/10 hover:bg-white/20 text-white text-xs font-bold">
+          Home
+        </button>
+        <button type="button" onclick="closeDisconnectedAndFindNext()" class="px-5 py-2.5 rounded-xl bg-gradient-to-r from-emeraldRich to-emeraldGlow text-slateDark text-xs font-bold">
+          Find Next
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- GIF MODAL -->
+  <div id="gifModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/70 backdrop-blur-sm p-4">
+    <div class="w-full max-w-md rounded-3xl bg-slate-900 border border-white/15 shadow-2xl overflow-hidden">
+      <div class="px-5 py-4 border-b border-white/10 flex items-center justify-between">
+        <h3 class="font-bold text-white"><i class="fa-solid fa-icons text-coralSoft mr-1.5"></i> Pick a GIF</h3>
+        <button onclick="toggleGifModal()" class="w-8 h-8 rounded-full bg-white/10 text-white flex items-center justify-center"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+      <div class="p-4 grid grid-cols-2 gap-3 max-h-80 overflow-y-auto" id="gifGrid"></div>
+    </div>
+  </div>
+
+  <script>
+    const state = {
+      mode: 'solo', // 'solo' | 'group'
+      user: { name: '', age: null, gender: '' },
+      currentPeer: null,
+      currentGroupRoomId: null,
+      searchSeconds: 0,
+      searchTimerInterval: null,
+      lastRenderedIds: '',
+      disconnectShown: false
+    };
+
+    const BUILTIN_GIFS = [
+      { label: 'Hello Wave', url: 'https://media.giphy.com/media/hvRJCLFzcasrR4ia7z/giphy.gif' },
+      { label: 'Laughing', url: 'https://media.giphy.com/media/10JhviFuU2gWD6/giphy.gif' },
+      { label: 'Thumbs Up', url: 'https://media.giphy.com/media/111ebonMs90YLu/giphy.gif' },
+      { label: 'Tea Time', url: 'https://media.giphy.com/media/3o85xGocUH8RYoDKKs/giphy.gif' },
+      { label: 'Heart Love', url: 'https://media.giphy.com/media/26BRv0ThflsHCqDrG/giphy.gif' },
+      { label: 'Cool Vibes', url: 'https://media.giphy.com/media/L1QnWoiqB0M3C/giphy.gif' },
+    ];
+
+    window.addEventListener('load', () => {
+      setTimeout(() => {
+        const splash = document.getElementById('splashScreen');
+        splash.classList.add('opacity-0');
+        setTimeout(() => splash.classList.add('hidden'), 700);
+      }, 1000);
+      renderGifPicker();
+    });
+
+    function navigateTo(pageId) {
+      ['page1', 'page2', 'page3'].forEach(id => {
+        document.getElementById(id).classList.toggle('page-hidden', id !== pageId);
+      });
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function openMode(mode) {
+      setMode(mode);
+      navigateTo('page2');
+    }
+
+    function setMode(mode) {
+      state.mode = mode;
+      document.querySelectorAll('.mode-btn').forEach(btn => {
+        const active = btn.dataset.mode === mode;
+        btn.classList.toggle('border-emeraldDeep', active);
+        btn.classList.toggle('bg-emerald-50', active);
+        btn.classList.toggle('text-emeraldDeep', active);
+        btn.classList.toggle('ring-2', active);
+        btn.classList.toggle('ring-emerald-200', active);
+        btn.classList.toggle('border-slate-200', !active);
+        btn.classList.toggle('bg-creamWarm', !active);
+        btn.classList.toggle('text-slate-600', !active);
+      });
+      document.getElementById('submitBtnText').textContent =
+        mode === 'group' ? 'Join Group Adda Room (6 Max)' : 'Find a Match';
+    }
+
+    document.querySelectorAll('.mode-btn').forEach(btn => {
+      btn.addEventListener('click', () => setMode(btn.dataset.mode));
+    });
+
+    const genderButtons = document.querySelectorAll('.gender-btn');
+    genderButtons.forEach(btn => {
+      btn.addEventListener('click', () => {
+        state.user.gender = btn.dataset.gender;
+        genderButtons.forEach(b => b.classList.remove('border-emeraldDeep', 'bg-emerald-50', 'text-emeraldDeep', 'ring-2', 'ring-emerald-200'));
+        btn.classList.add('border-emeraldDeep', 'bg-emerald-50', 'text-emeraldDeep', 'ring-2', 'ring-emerald-200');
+      });
+    });
+
+    document.getElementById('onboardingForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const name = document.getElementById('userName').value.trim();
+      const age = parseInt(document.getElementById('userAge').value, 10);
+      const errBox = document.getElementById('formError');
+      const errText = document.getElementById('formErrorText');
+      const submitBtn = document.getElementById('findMatchSubmitBtn');
+
+      if (!name) { errText.textContent = 'Please enter your name.'; errBox.classList.remove('hidden'); return; }
+      if (isNaN(age) || age < 13 || age > 99) { errText.textContent = 'Please enter a valid age (13–99).'; errBox.classList.remove('hidden'); return; }
+      if (!state.user.gender) { errText.textContent = 'Please select your gender.'; errBox.classList.remove('hidden'); return; }
+
+      errBox.classList.add('hidden');
+      state.user.name = name;
+      state.user.age = age;
+      submitBtn.disabled = true;
+
+      try {
+        if (window.addaStartSession) {
+          await window.addaStartSession({ name, age, gender: state.user.gender });
+        }
+        document.getElementById('myAvatarMini').textContent = name.charAt(0).toUpperCase();
+        document.getElementById('myProfileLabel').textContent = `${name}, ${age} • ${state.user.gender}`;
+        navigateTo('page3');
+        if (state.mode === 'group') {
+          joinGroupAddaRoom();
+        } else {
+          findNextMatch();
+        }
+      } catch (err) {
+        errText.textContent = 'Auth failed: ' + (err?.message || 'Check Firebase Authorized domains.');
+        errBox.classList.remove('hidden');
+      } finally {
+        submitBtn.disabled = false;
+      }
+    });
+
+    function showPeerDisconnectedModal() {
+      const modal = document.getElementById('peerDisconnectedModal');
+      if (!modal) return;
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function hidePeerDisconnectedModal() {
+      const modal = document.getElementById('peerDisconnectedModal');
+      if (!modal) return;
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function closeDisconnectedAndHome() {
+      hidePeerDisconnectedModal();
+      endChatSession();
+    }
+
+    function closeDisconnectedAndFindNext() {
+      hidePeerDisconnectedModal();
+      findNextMatch();
+    }
+
+    function renderPeerHeader(peer) {
+      const name = peer?.name || 'Peer';
+      const age = peer?.age ? `, ${peer.age}` : '';
+      const gender = peer?.gender || 'User';
+      const initial = name.charAt(0).toUpperCase();
+
+      document.getElementById('chatPeerAvatar').textContent = initial;
+      document.getElementById('chatPeerName').textContent = name;
+      document.getElementById('chatPeerAge').textContent = age;
+      document.getElementById('chatPeerGender').textContent = gender;
+      document.getElementById('chatPeerGender').classList.remove('hidden');
+      document.getElementById('chatPeerLocation').textContent = '1-to-1 Random Chat • Bangladesh';
+      document.getElementById('groupMembersBar').classList.add('hidden');
+      document.getElementById('matchStatusLabel').textContent = 'Connected (1-to-1)';
+      document.getElementById('nextBtnLabel').textContent = 'Next';
+    }
+
+    function renderGroupHeader(roomData) {
+      const members = roomData?.members || [];
+      const profiles = roomData?.profiles || {};
+      const roomName = roomData?.name || 'Adda Room';
+
+      document.getElementById('chatPeerAvatar').innerHTML = '<i class="fa-solid fa-users text-xs"></i>';
+      document.getElementById('chatPeerName').textContent = roomName;
+      document.getElementById('chatPeerAge').textContent = '';
+      document.getElementById('chatPeerGender').textContent = `${members.length} / 6`;
+      document.getElementById('chatPeerGender').classList.remove('hidden');
+      document.getElementById('chatPeerLocation').textContent =
+        members.length < 6 ? `${6 - members.length} spot(s) open for others` : 'Room full (new room auto-opens for others)';
+      document.getElementById('matchStatusLabel').textContent = `${roomName} • ${members.length}/6 joined`;
+      document.getElementById('nextBtnLabel').textContent = 'Switch Room';
+
+      const bar = document.getElementById('groupMembersBar');
+      bar.classList.remove('hidden');
+      bar.innerHTML = '';
+      members.forEach(uid => {
+        const p = profiles[uid] || { name: 'Guest' };
+        const pill = document.createElement('span');
+        pill.className = 'px-2 py-0.5 rounded-full bg-white/10 text-[10px] font-semibold text-slate-200 border border-white/10';
+        pill.textContent = p.name || 'Guest';
+        bar.appendChild(pill);
+      });
+    }
+
+    function renderMessages(msgs) {
+      const box = document.getElementById('chatMessages');
+      const myUid = window.addaUser?.uid;
+
+      if (state.mode === 'solo' && window.addaCurrentRoomId && window.addaMarkMessagesSeen && myUid) {
+        const unseenIds = msgs
+          .filter(m => m.senderUid && m.senderUid !== myUid && !m.seen)
+          .map(m => m.id);
+        if (unseenIds.length) {
+          window.addaMarkMessagesSeen(window.addaCurrentRoomId, unseenIds);
+        }
+      }
+
+      const signature = msgs.map(m => `${m.id}:${m.seen ? 1 : 0}`).join(',');
+      if (signature === state.lastRenderedIds) return;
+      state.lastRenderedIds = signature;
+
+      box.innerHTML = '';
+      let lastMyMsgIndex = -1;
+      msgs.forEach((m, idx) => { if (m.senderUid === myUid) lastMyMsgIndex = idx; });
+
+      msgs.forEach((msg, idx) => {
+        if (msg.type === 'system') {
+          const sys = document.createElement('div');
+          sys.className = 'text-center text-[11px] text-slate-400 my-1';
+          sys.innerHTML = `<span class="px-3 py-1 rounded-full bg-white/5 border border-white/10">${msg.text || ''}</span>`;
+          box.appendChild(sys);
+          return;
+        }
+
+        const isMe = msg.senderUid === myUid;
+        const wrapper = document.createElement('div');
+        wrapper.className = `flex flex-col ${isMe ? 'items-end' : 'items-start'} msg-animate`;
+
+        const bubble = document.createElement('div');
+        bubble.className = isMe
+          ? 'max-w-[82%] rounded-2xl rounded-tr-sm px-3.5 py-2.5 bg-gradient-to-r from-emeraldRich to-emerald-600 text-white text-sm shadow-md'
+          : 'max-w-[82%] rounded-2xl rounded-tl-sm px-3.5 py-2.5 bg-slate-800 text-slate-100 border border-white/10 text-sm shadow-md';
+
+        if ((msg.type === 'image' || msg.type === 'gif') && msg.mediaUrl) {
+          bubble.classList.add('p-1.5');
+          const img = document.createElement('img');
+          img.src = msg.mediaUrl;
+          img.alt = msg.type;
+          img.className = 'rounded-xl max-h-56 w-auto object-cover';
+          bubble.appendChild(img);
+        } else {
+          bubble.textContent = msg.text || '';
+        }
+
+        const meta = document.createElement('span');
+        meta.className = 'text-[10px] text-slate-400 mt-1 px-1';
+        if (isMe) {
+          const seenSuffix = (state.mode === 'solo' && idx === lastMyMsgIndex && msg.seen) ? ' • Seen' : '';
+          meta.textContent = `You${seenSuffix}`;
+        } else {
+          meta.textContent = msg.senderName || 'Peer';
+        }
+
+        wrapper.appendChild(bubble);
+        wrapper.appendChild(meta);
+        box.appendChild(wrapper);
+      });
+      box.scrollTop = box.scrollHeight;
+    }
+
+    function startSearchTimer() {
+      clearInterval(state.searchTimerInterval);
+      state.searchSeconds = 0;
+      document.getElementById('searchCountdown').textContent = '0s';
+      state.searchTimerInterval = setInterval(() => {
+        state.searchSeconds += 1;
+        document.getElementById('searchCountdown').textContent = `${state.searchSeconds}s`;
+      }, 1000);
+    }
+
+    function clearListeners() {
+      if (typeof window.addaMatchUnsub === 'function') { window.addaMatchUnsub(); window.addaMatchUnsub = null; }
+      if (typeof window.addaRoomUnsub === 'function') { window.addaRoomUnsub(); window.addaRoomUnsub = null; }
+      if (typeof window.addaRoomStatusUnsub === 'function') { window.addaRoomStatusUnsub(); window.addaRoomStatusUnsub = null; }
+      if (typeof window.addaGroupMetaUnsub === 'function') { window.addaGroupMetaUnsub(); window.addaGroupMetaUnsub = null; }
+    }
+
+    function handleNextAction() {
+      if (state.mode === 'group') {
+        joinGroupAddaRoom(state.currentGroupRoomId);
+      } else {
+        findNextMatch();
+      }
+    }
+
+    async function findNextMatch() {
+      clearListeners();
+      hidePeerDisconnectedModal();
+      state.disconnectShown = false;
+
+      const prevSolo = window.addaCurrentRoomId;
+      const prevGroup = state.currentGroupRoomId;
+      window.addaCurrentRoomId = null;
+      state.currentGroupRoomId = null;
+      state.currentPeer = null;
+      state.lastRenderedIds = '';
+      document.getElementById('chatMessages').innerHTML = '';
+
+      if (prevSolo && window.addaLeaveRoom) await window.addaLeaveRoom(prevSolo);
+      if (prevGroup && window.addaLeaveGroupRoom) await window.addaLeaveGroupRoom(prevGroup);
+
+      document.getElementById('activeSessionLayout').classList.add('hidden');
+      document.getElementById('matchmakingOverlay').classList.remove('hidden');
+      document.getElementById('radarTitle').textContent = 'Searching for someone from Bangladesh...';
+      document.getElementById('radarSubtitle').textContent = 'Matching you with an active 1-to-1 user.';
+      document.getElementById('matchStatusLabel').textContent = 'Searching...';
+      startSearchTimer();
+
+      if (window.addaFindMatch) {
+        window.addaMatchUnsub = window.addaFindMatch((roomId, peer) => {
+          if (window.addaCurrentRoomId === roomId) return;
+          window.addaCurrentRoomId = roomId;
+          state.currentPeer = peer;
+          clearInterval(state.searchTimerInterval);
+
+          document.getElementById('matchmakingOverlay').classList.add('hidden');
+          document.getElementById('activeSessionLayout').classList.remove('hidden');
+
+          renderPeerHeader(peer);
+          if (window.addaListenMessages) {
+            window.addaRoomUnsub = window.addaListenMessages(roomId, renderMessages);
+          }
+          if (window.addaListenRoomStatus) {
+            window.addaRoomStatusUnsub = window.addaListenRoomStatus(roomId, (status, endedBy) => {
+              if (status === 'ended' && endedBy && endedBy !== window.addaUser?.uid && !state.disconnectShown) {
+                state.disconnectShown = true;
+                showPeerDisconnectedModal();
+              }
+            });
+          }
+        });
+      }
+    }
+
+    async function joinGroupAddaRoom(excludeRoomId = null) {
+      clearListeners();
+      hidePeerDisconnectedModal();
+      state.disconnectShown = false;
+
+      const prevSolo = window.addaCurrentRoomId;
+      const prevGroup = state.currentGroupRoomId;
+      window.addaCurrentRoomId = null;
+      state.currentGroupRoomId = null;
+      state.currentPeer = null;
+      state.lastRenderedIds = '';
+      document.getElementById('chatMessages').innerHTML = '';
+
+      if (prevSolo && window.addaLeaveRoom) await window.addaLeaveRoom(prevSolo);
+      if (prevGroup && window.addaLeaveGroupRoom) await window.addaLeaveGroupRoom(prevGroup);
+
+      document.getElementById('activeSessionLayout').classList.add('hidden');
+      document.getElementById('matchmakingOverlay').classList.remove('hidden');
+      document.getElementById('radarTitle').textContent = 'Joining an open Adda Room (6 max)...';
+      document.getElementById('radarSubtitle').textContent = 'Looking for a room with open space — or creating a new one automatically.';
+      document.getElementById('matchStatusLabel').textContent = 'Joining room...';
+      startSearchTimer();
+
+      if (window.addaJoinGroupRoom) {
+        try {
+          const { roomId, roomData } = await window.addaJoinGroupRoom(excludeRoomId);
+          state.currentGroupRoomId = roomId;
+          clearInterval(state.searchTimerInterval);
+
+          document.getElementById('matchmakingOverlay').classList.add('hidden');
+          document.getElementById('activeSessionLayout').classList.remove('hidden');
+
+          renderGroupHeader(roomData);
+          if (window.addaListenGroupRoom) {
+            window.addaGroupMetaUnsub = window.addaListenGroupRoom(roomId, renderGroupHeader);
+          }
+          if (window.addaListenGroupMessages) {
+            window.addaRoomUnsub = window.addaListenGroupMessages(roomId, renderMessages);
+          }
+        } catch (err) {
+          clearInterval(state.searchTimerInterval);
+          document.getElementById('radarTitle').textContent = 'Could not join room';
+          document.getElementById('radarSubtitle').textContent = err?.message || 'Check Firestore rules for group_rooms.';
+        }
+      }
+    }
+
+    async function endChatSession() {
+      clearInterval(state.searchTimerInterval);
+      clearListeners();
+      hidePeerDisconnectedModal();
+      state.disconnectShown = false;
+
+      if (window.addaCurrentRoomId && window.addaLeaveRoom) {
+        await window.addaLeaveRoom(window.addaCurrentRoomId);
+        window.addaCurrentRoomId = null;
+      }
+      if (state.currentGroupRoomId && window.addaLeaveGroupRoom) {
+        await window.addaLeaveGroupRoom(state.currentGroupRoomId);
+        state.currentGroupRoomId = null;
+      }
+      state.currentPeer = null;
+      navigateTo('page1');
+    }
+
+    function sendTextMessage() {
+      const input = document.getElementById('chatInput');
+      const text = input.value.trim();
+      if (!text) return;
+      input.value = '';
+      if (state.mode === 'group' && state.currentGroupRoomId && window.addaSendGroupMessage) {
+        window.addaSendGroupMessage(state.currentGroupRoomId, { type: 'text', text });
+      } else if (window.addaCurrentRoomId && window.addaSendMessage) {
+        window.addaSendMessage(window.addaCurrentRoomId, { type: 'text', text });
+      }
+    }
+
+    function handleImageUpload(event) {
+      const file = event.target.files?.[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = (e) => {
+        if (typeof e.target.result === 'string') {
+          if (state.mode === 'group' && state.currentGroupRoomId && window.addaSendGroupMessage) {
+            window.addaSendGroupMessage(state.currentGroupRoomId, { type: 'image', mediaUrl: e.target.result });
+          } else if (window.addaCurrentRoomId && window.addaSendMessage) {
+            window.addaSendMessage(window.addaCurrentRoomId, { type: 'image', mediaUrl: e.target.result });
+          }
+        }
+      };
+      reader.readAsDataURL(file);
+      event.target.value = '';
+    }
+
+    function renderGifPicker() {
+      const grid = document.getElementById('gifGrid');
+      grid.innerHTML = '';
+      BUILTIN_GIFS.forEach(gif => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'group relative rounded-2xl overflow-hidden border border-white/10 hover:border-coralSoft transition bg-slate-800';
+        btn.innerHTML = `
+          <img src="${gif.url}" alt="${gif.label}" class="w-full h-28 object-cover" />
+          <span class="block text-[11px] font-semibold text-white py-1.5 bg-black/40">${gif.label}</span>
+        `;
+        btn.onclick = () => {
+          toggleGifModal();
+          if (state.mode === 'group' && state.currentGroupRoomId && window.addaSendGroupMessage) {
+            window.addaSendGroupMessage(state.currentGroupRoomId, { type: 'gif', mediaUrl: gif.url });
+          } else if (window.addaCurrentRoomId && window.addaSendMessage) {
+            window.addaSendMessage(window.addaCurrentRoomId, { type: 'gif', mediaUrl: gif.url });
+          }
+        };
+        grid.appendChild(btn);
+      });
+    }
+
+    function toggleGifModal() {
+      const modal = document.getElementById('gifModal');
+      modal.classList.toggle('hidden');
+      modal.classList.toggle('flex');
+    }
+
+    window.addEventListener('beforeunload', () => {
+      if (state.currentGroupRoomId && window.addaLeaveGroupRoom) {
+        window.addaLeaveGroupRoom(state.currentGroupRoomId);
+      }
+      if (window.addaCurrentRoomId && window.addaLeaveRoom) {
+        window.addaLeaveRoom(window.addaCurrentRoomId);
+      }
+    });
+  </script>
+
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+    import { getAuth, signInAnonymously } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+    import {
+      getFirestore, collection, doc, addDoc, setDoc, getDoc, getDocs, deleteDoc,
+      onSnapshot, query, where, orderBy, serverTimestamp, arrayUnion, arrayRemove, deleteField
+    } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyAmdAqcwRBFNI9ithW6a8wauuvOFvQMS3Y",
+      authDomain: "addalive-bd.firebaseapp.com",
+      projectId: "addalive-bd",
+      storageBucket: "addalive-bd.firebasestorage.app",
+      messagingSenderId: "777710670407",
+      appId: "1:777710670407:web:f80f750db612493d9e9762"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const auth = getAuth(app);
+    const db = getFirestore(app);
+    const MAX_GROUP_SIZE = 6;
+
+    window.addaStartSession = async function(profile) {
+      const cred = await signInAnonymously(auth);
+      window.addaUser = {
+        uid: cred.user.uid,
+        name: profile.name.trim(),
+        age: Number(profile.age),
+        gender: profile.gender
+      };
+      return window.addaUser;
+    };
+
+    // ----- 1-TO-1 MATCHMAKING -----
+    window.addaFindMatch = function(onMatched) {
+      const me = window.addaUser;
+      if (!me?.uid) return null;
+
+      let matched = false;
+      const myQueueRef = doc(db, "waiting_queue", me.uid);
+
+      setDoc(myQueueRef, {
+        uid: me.uid,
+        name: me.name || "Guest",
+        age: me.age || null,
+        gender: me.gender || null,
+        updatedAt: Date.now()
+      }).catch(() => {});
+
+      const unsubQueue = onSnapshot(collection(db, "waiting_queue"), async (snap) => {
+        if (matched) return;
+        const candidate = snap.docs.find(d => d.id !== me.uid && d.data()?.uid !== me.uid);
+        if (!candidate) return;
+
+        const peer = candidate.data();
+        const roomId = [me.uid, peer.uid].sort().join("_");
+        matched = true;
+
+        await setDoc(doc(db, "rooms", roomId), {
+          members: [me.uid, peer.uid],
+          profiles: { [me.uid]: me, [peer.uid]: peer },
+          status: "active",
+          endedBy: null,
+          createdAt: Date.now()
+        }, { merge: true }).catch(() => {});
+
+        await deleteDoc(myQueueRef).catch(() => {});
+        await deleteDoc(doc(db, "waiting_queue", candidate.id)).catch(() => {});
+
+        unsubQueue();
+        unsubRooms();
+        if (typeof onMatched === "function") onMatched(roomId, peer);
+      });
+
+      const unsubRooms = onSnapshot(
+        query(collection(db, "rooms"), where("members", "array-contains", me.uid)),
+        (snap) => {
+          if (matched) return;
+          const activeRoom = snap.docs.find(d => d.data()?.status === "active");
+          if (!activeRoom) return;
+
+          const data = activeRoom.data();
+          const peerUid = (data.members || []).find(u => u !== me.uid);
+          const peer = data.profiles?.[peerUid] || { uid: peerUid, name: "Peer" };
+
+          matched = true;
+          deleteDoc(myQueueRef).catch(() => {});
+          unsubQueue();
+          unsubRooms();
+          if (typeof onMatched === "function") onMatched(activeRoom.id, peer);
+        }
+      );
+
+      return () => {
+        unsubQueue();
+        unsubRooms();
+      };
+    };
+
+    window.addaListenRoomStatus = function(roomId, callback) {
+      if (!roomId || typeof callback !== "function") return null;
+      return onSnapshot(doc(db, "rooms", roomId), (snap) => {
+        if (!snap.exists()) return;
+        const data = snap.data();
+        callback(data.status, data.endedBy || null);
+      });
+    };
+
+    window.addaSendMessage = async function(roomId, payload) {
+      const me = window.addaUser;
+      if (!roomId || !me?.uid) return;
+      await addDoc(collection(db, "rooms", roomId, "messages"), {
+        senderUid: me.uid,
+        senderName: me.name || "Guest",
+        type: payload.type || "text",
+        text: payload.text || "",
+        mediaUrl: payload.mediaUrl || "",
+        seen: false,
+        createdAt: serverTimestamp()
+      });
+    };
+
+    window.addaListenMessages = function(roomId, callback) {
+      if (!roomId || typeof callback !== "function") return null;
+      const q = query(collection(db, "rooms", roomId, "messages"), orderBy("createdAt", "asc"));
+      return onSnapshot(q, (snap) => {
+        callback(snap.docs.map(d => ({ id: d.id, ...d.data() })));
+      });
+    };
+
+    window.addaMarkMessagesSeen = async function(roomId, msgIds) {
+      if (!roomId || !Array.isArray(msgIds) || !msgIds.length) return;
+      await Promise.all(
+        msgIds.map(id =>
+          setDoc(doc(db, "rooms", roomId, "messages", id), { seen: true }, { merge: true }).catch(() => {})
+        )
+      );
+    };
+
+    async function addaClearSubcollection(collPath) {
+      try {
+        const snap = await getDocs(collection(db, ...collPath));
+        await Promise.all(snap.docs.map(d => deleteDoc(d.ref).catch(() => {})));
+      } catch (_) {}
+    }
+
+    window.addaLeaveRoom = async function(roomId) {
+      if (!roomId) return;
+      const myUid = window.addaUser?.uid || null;
+      try {
+        await setDoc(doc(db, "rooms", roomId), {
+          status: "ended",
+          endedBy: myUid
+        }, { merge: true });
+        await addaClearSubcollection(["rooms", roomId, "messages"]);
+      } catch (_) {}
+    };
+
+    // ----- 6-PERSON GROUP ADDA ROOMS -----
+    window.addaJoinGroupRoom = async function(excludeRoomId = null) {
+      const me = window.addaUser;
+      if (!me?.uid) throw new Error("Not signed in");
+
+      const snap = await getDocs(collection(db, "group_rooms"));
+      const rooms = snap.docs
+        .map(d => ({ id: d.id, ...d.data() }))
+        .sort((a, b) => (a.roomNumber || 0) - (b.roomNumber || 0));
+
+      // Find the first room with space (< 6 members)
+      let target = rooms.find(r =>
+        r.id !== excludeRoomId &&
+        Array.isArray(r.members) &&
+        r.members.length < MAX_GROUP_SIZE
+      );
+
+      let roomId;
+      let roomData;
+
+      if (target) {
+        roomId = target.id;
+        await setDoc(doc(db, "group_rooms", roomId), {
+          members: arrayUnion(me.uid),
+          [`profiles.${me.uid}`]: me,
+          updatedAt: Date.now()
+        }, { merge: true });
+        const updated = await getDoc(doc(db, "group_rooms", roomId));
+        roomData = updated.data();
+      } else {
+        // All existing rooms are full -> auto-open a new room
+        const maxNum = rooms.reduce((m, r) => Math.max(m, r.roomNumber || 0), 0);
+        const nextNum = maxNum + 1;
+        roomId = `adda_room_${nextNum}`;
+        roomData = {
+          roomNumber: nextNum,
+          name: `Adda Room #${nextNum}`,
+          members: [me.uid],
+          profiles: { [me.uid]: me },
+          createdAt: Date.now(),
+          updatedAt: Date.now()
+        };
+        await setDoc(doc(db, "group_rooms", roomId), roomData);
+      }
+
+      // System join message
+      await addDoc(collection(db, "group_rooms", roomId, "messages"), {
+        type: "system",
+        text: `${me.name} joined the room`,
+        createdAt: serverTimestamp()
+      }).catch(() => {});
+
+      return { roomId, roomData };
+    };
+
+    window.addaListenGroupRoom = function(roomId, callback) {
+      if (!roomId || typeof callback !== "function") return null;
+      return onSnapshot(doc(db, "group_rooms", roomId), (snap) => {
+        if (!snap.exists()) return;
+        callback(snap.data());
+      });
+    };
+
+    window.addaSendGroupMessage = async function(roomId, payload) {
+      const me = window.addaUser;
+      if (!roomId || !me?.uid) return;
+      await addDoc(collection(db, "group_rooms", roomId, "messages"), {
+        senderUid: me.uid,
+        senderName: me.name || "Guest",
+        type: payload.type || "text",
+        text: payload.text || "",
+        mediaUrl: payload.mediaUrl || "",
+        createdAt: serverTimestamp()
+      });
+    };
+
+    window.addaListenGroupMessages = function(roomId, callback) {
+      if (!roomId || typeof callback !== "function") return null;
+      const q = query(collection(db, "group_rooms", roomId, "messages"), orderBy("createdAt", "asc"));
+      return onSnapshot(q, (snap) => {
+        callback(snap.docs.map(d => ({ id: d.id, ...d.data() })));
+      });
+    };
+
+    window.addaLeaveGroupRoom = async function(roomId) {
+      const me = window.addaUser;
+      if (!roomId || !me?.uid) return;
+      try {
+        await setDoc(doc(db, "group_rooms", roomId), {
+          members: arrayRemove(me.uid),
+          [`profiles.${me.uid}`]: deleteField(),
+          updatedAt: Date.now()
+        }, { merge: true });
+
+        await addDoc(collection(db, "group_rooms", roomId, "messages"), {
+          type: "system",
+          text: `${me.name} left the room`,
+          createdAt: serverTimestamp()
+        }).catch(() => {});
+
+        // Optional cleanup if room is now empty
+        const snap = await getDoc(doc(db, "group_rooms", roomId));
+        if (snap.exists() && (!snap.data().members || snap.data().members.length === 0)) {
+          await addaClearSubcollection(["group_rooms", roomId, "messages"]);
+          await deleteDoc(doc(db, "group_rooms", roomId)).catch(() => {});
+        }
+      } catch (_) {}
+    };
+  </script>
+</body>
+</html>
